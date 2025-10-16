@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Navigation from "./components/Navigation";
+import { GoogleTagManagerScript, GoogleTagManagerNoScript } from "./components/GoogleTagManager";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,12 +24,22 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Use the specific GTM ID provided
+  const gtmId = 'GTM-NN7LL4S8';
+  
   return (
     <html lang="en">
+      <head>
+        <GoogleTagManagerScript gtmId={gtmId} />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <GoogleTagManagerNoScript gtmId={gtmId} />
+        <div className="max-w-6xl mx-auto px-4 py-6">
+          <Navigation />
+          {children}
+        </div>
       </body>
     </html>
   );
